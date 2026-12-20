@@ -1,0 +1,443 @@
+JSP Configuration – Complete Step-by-Step Cheat Sheet
+
+Windows 11 · JDK 21 · Apache Tomcat 9 · VS Code · No Build Tools
+
+This cheat sheet follows the exact setup we completed together, including your Tomcat installation directory, environment variables, project creation, and running JSP files.
+
+1. Software requirements
+
+Software  |  Version / Configuration
+
+Java JDK  |  JDK 21
+
+Apache Tomcat  |  9.0.125
+
+VS Code  |  Installed
+
+Java Extension Pack  |  Microsoft
+
+Operating System  |  Windows 11
+
+2. Verify Java installation
+
+Open Command Prompt (CMD) and execute:
+
+java -version
+javac -version
+echo %JAVA_HOME%
+
+Expected configuration:
+
+java version "24.0.2"
+javac 24.0.2
+
+JAVA_HOME:
+C:\Program Files\OpenLogic\jdk-21.0.3.9-hotspot\
+
+Important: Your default java and javac commands use JDK 24, while JAVA_HOME points to JDK 21. We verified that JDK 21 is available:
+
+"%JAVA_HOME%\bin\javac" -version
+
+Expected:
+
+javac 21.0.3
+
+Tomcat uses JDK 21 through JAVA_HOME, so your existing configuration works.
+
+3. Configure JAVA_HOME
+
+If JAVA_HOME is not configured:
+
+Search for Edit the system environment variables.
+
+Open Environment Variables.
+
+Under System Variables, click New.
+
+Enter:
+
+Variable  |  Value
+
+Variable name  |  JAVA_HOME
+
+Variable value  |  C:\Program Files\OpenLogic\jdk-21.0.3.9-hotspot
+
+Edit the System Path.
+
+Add:
+
+%JAVA_HOME%\bin
+
+7. Click OK to save.
+
+ 
+4. Download and install Apache Tomcat 9
+
+Visit the official website: Apache Tomcat 9 Downloads.
+
+Download the Windows 64-bit ZIP distribution.
+
+Extract the ZIP file.
+
+Place the extracted folder inside:
+
+C:\Program Files\Apache Software Foundation\
+
+5. Rename the folder to:
+
+Tomcat 9
+ 
+
+Your final installation directory:
+
+C:\Program Files\Apache Software Foundation\Tomcat 9
+
+Important folders:
+
+Tomcat 9
+│
+├── bin
+├── conf
+├── lib
+├── logs
+├── temp
+├── webapps
+└── work
+5. Configure CATALINA_HOME
+
+Open Environment Variables again.
+
+Under System Variables, click New.
+
+Enter:
+
+Variable  |  Value
+
+Variable name  |  CATALINA_HOME
+
+Variable value  |  C:\Program Files\Apache Software Foundation\Tomcat 9
+
+Now edit System Path and add:
+
+%CATALINA_HOME%\bin
+
+Click OK on all windows.
+
+ 
+6. Verify Tomcat configuration
+
+Open a NEW CMD window.
+
+Execute:
+
+echo %CATALINA_HOME%
+
+Expected:
+
+C:\Program Files\Apache Software Foundation\Tomcat 9
+
+Now execute:
+
+catalina version
+
+Expected output should contain:
+
+Server version: Apache Tomcat/9.0.125
+
+JRE_HOME:
+C:\Program Files\OpenLogic\jdk-21.0.3.9-hotspot\
+Your configuration verified successfully
+7. Install Java Extension Pack in VS Code
+
+Open VS Code.
+
+Press Ctrl + Shift + X.
+
+Search for:
+
+Extension Pack for Java
+
+4. Install the extension published by Microsoft.
+
+ 
+8. Create a JSP project
+
+Follow these exact steps:
+
+Open VS Code.
+
+Press Ctrl + Shift + P.
+
+Search:
+
+Java: Create Java Project
+
+Select No build tools.
+
+Select your Tomcat webapps directory:
+
+C:\Program Files\Apache Software Foundation\Tomcat 9\webapps
+
+6. Enter the project name:
+
+pradip
+
+Your project structure:
+
+webapps
+│
+└── pradip
+    │
+    ├── .vscode
+    ├── lib
+    ├── src
+    │   └── App.java
+    │
+    └── README.md
+9. Create your first JSP file
+
+Inside the src folder:
+
+Right-click src.
+
+Select New File.
+
+Enter:
+
+new.jsp
+
+Your JSP file location:
+
+C:\Program Files\Apache Software Foundation\Tomcat 9\webapps\pradip\src\new.jsp
+10. Write a JSP program
+
+Example:
+
+<%@ page language="java"
+    contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8" %>
+
+<%@ page import="java.util.Date" %>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My First JSP</title>
+</head>
+
+<body>
+
+    <h1>Welcome to JSP!</h1>
+
+    <p>Current Server Time: <%= new Date() %></p>
+
+    <form method="post">
+        Enter your name:
+        <input type="text" name="userName" required>
+        <input type="submit" value="Greet Me">
+    </form>
+
+    <%
+        String name = request.getParameter("userName");
+
+        if (name != null && !name.trim().isEmpty()) {
+    %>
+
+        <h2>Hello, <%= name %>!</h2>
+
+    <%
+        }
+    %>
+
+</body>
+</html>
+
+Save using:
+
+Ctrl + S
+11. Start the Tomcat server
+
+Open CMD.
+
+Execute:
+
+cd /d "C:\Program Files\Apache Software Foundation\Tomcat 9\bin"
+
+Then:
+
+startup.bat
+
+A Tomcat console window should appear.
+
+Expected log:
+
+Starting ProtocolHandler ["http-nio-8080"]
+
+Server startup in [1040] milliseconds
+ 
+
+Important: Keep the Tomcat server running while using your JSP pages.
+
+12. Check whether Tomcat is running
+
+Open your browser and visit:
+
+Tomcat welcome page
+
+http://localhost:8080
+
+If the Tomcat welcome page appears, your server is running successfully.
+
+13. Run your first JSP program
+
+Open:
+
+Your first JSP page
+
+http://localhost:8080/pradip/src/new.jsp
+
+Expected output:
+
+Welcome to JSP!
+
+Current server time.
+
+Name input field.
+
+Greet Me button.
+
+After submission: Hello, Pradip!
+
+14. Create another JSP webpage
+
+For your second practical, we created:
+
+dashboard.jsp
+
+Save it inside the same src directory:
+
+Tomcat 9
+└── webapps
+    └── pradip
+        └── src
+            ├── new.jsp
+            └── dashboard.jsp
+
+Open:
+
+http://localhost:8080/pradip/src/dashboard.jsp
+
+This page contains:
+
+Student dashboard.
+
+Gradient background and styled cards.
+
+Student registration form.
+
+JSP form handling.
+
+Submitted student details.
+
+No Tomcat restart is normally required when you modify or add a JSP file in an already deployed application.
+
+15. Understand the JSP execution process
+ 
+
+The basic process:
+
+User requests a .jsp page through the browser.
+
+Tomcat receives the HTTP request.
+
+Tomcat translates JSP into a Java Servlet.
+
+Servlet is compiled into a .class file.
+
+Servlet executes on the server.
+
+HTML response is returned to the browser.
+
+Remember: JSP code executes on the server, not directly inside the browser.
+
+16. Stop Tomcat server
+
+When your practical work is finished, open a NEW CMD window and execute:
+
+catalina stop
+
+Alternatively, you can use the Tomcat shutdown script:
+
+cd /d "C:\Program Files\Apache Software Foundation\Tomcat 9\bin"
+shutdown.bat
+
+Wait for Tomcat to stop.
+
+Important commands – Quick revision
+
+Purpose  |  Command
+
+Check Java  |  java -version
+
+Check Java compiler  |  javac -version
+
+Check JAVA_HOME  |  echo %JAVA_HOME%
+
+Check Tomcat home  |  echo %CATALINA_HOME%
+
+Check Tomcat version  |  catalina version
+
+Open Tomcat directory  |  explorer "%CATALINA_HOME%"
+
+Start Tomcat  |  startup.bat
+
+Stop Tomcat  |  catalina stop
+
+Important URLs
+
+Purpose  |  URL
+
+Tomcat homepage  |  http://localhost:8080
+
+First JSP  |  http://localhost:8080/pradip/src/new.jsp
+
+Student Dashboard  |  http://localhost:8080/pradip/src/dashboard.jsp
+
+Common errors and solutions
+
+Error  |  Possible solution
+
+JAVA_HOME is not defined  |  Configure JAVA_HOME correctly.
+
+CATALINA_HOME is not defined  |  Configure CATALINA_HOME.
+
+Port 8080 already in use  |  Stop the other server using port 8080 or change Tomcat's connector port.
+
+404 Not Found  |  Check project name, JSP filename and URL.
+
+JSP compilation error  |  Check JSP syntax and Tomcat logs.
+
+Tomcat does not start  |  Check Java configuration and logs folder.
+
+Access denied while saving  |  Open VS Code with appropriate permissions or use a user-writable Tomcat installation directory.
+
+Final configuration checklist
+
+JSP setup progress
+
+12/13 completed
+JDK installed and verified
+JAVA_HOME configured
+Tomcat 9 downloaded and extracted
+CATALINA_HOME configured
+Tomcat bin added to System Path
+catalina version verified
+VS Code installed
+Microsoft Extension Pack for Java installed
+Java project created using No build tools
+pradip project created inside Tomcat webapps
+new.jsp created and executed successfully
+dashboard.jsp created and executed successfully
+Tomcat shutdown tested
+
+My recommendation: Keep this cheat sheet as your JSP lab configuration reference. Your setup is already working; the next thing to learn is JSP directives, declarations, scriptlets, expressions, implicit objects, and form handling. These are especially important for college practicals and viva questions.
