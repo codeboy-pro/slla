@@ -1,0 +1,181 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Online Job Application Form</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        background: #eef2ff;
+        color: #334155;
+      }
+      h2 {
+        text-align: center;
+        color: #4338ca;
+      }
+      form {
+        max-width: 380px;
+        margin: auto;
+        padding: 25px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 18px #c7d2fe;
+      }
+      label {
+        display: block;
+        margin-top: 14px;
+        font-weight: bold;
+      }
+      input[type="text"],
+      input[type="date"],
+      input[type="number"],
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border: 1px solid #ccc;
+        border-radius: 7px;
+        box-sizing: border-box;
+      }
+      .buttons {
+        margin-top: 20px;
+        text-align: center;
+      }
+      input[type="submit"],
+      input[type="reset"] {
+        padding: 10px 22px;
+        background: #4f46e5;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      input[type="reset"] {
+        background: #64748b;
+      }
+      input[type="submit"]:hover {
+        background: #3730a3;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2>Online Job Application Form</h2>
+
+    <form onsubmit="return validateForm();" novalidate>
+      <label>Full Name</label>
+      <input type="text" id="name" />
+
+      <label>Email</label>
+      <input type="text" id="email" />
+
+      <label>Mobile Number</label>
+      <input type="text" id="mobile" />
+
+      <label>Date of Birth</label>
+      <input type="date" id="dob" />
+
+      <label>Gender</label>
+      <input type="radio" name="gender" value="Male" /> Male
+      <input type="radio" name="gender" value="Female" /> Female
+      <input type="radio" name="gender" value="Other" /> Other
+
+      <label>Qualification</label>
+      <select id="qualification">
+        <option value="">Select Qualification</option>
+        <option>B.Tech</option>
+        <option>M.Tech</option>
+        <option>BCA</option>
+        <option>MCA</option>
+      </select>
+
+      <label>Position Applied For</label>
+      <select id="position">
+        <option value="">Select Position</option>
+        <option>Software Developer</option>
+        <option>Web Developer</option>
+        <option>Data Analyst</option>
+        <option>Software Tester</option>
+      </select>
+
+      <label>Experience (Years)</label>
+      <input type="number" id="experience" />
+
+      <label>Skills</label>
+      <input type="checkbox" name="skills" /> Java
+      <input type="checkbox" name="skills" /> Python
+      <input type="checkbox" name="skills" /> C++
+      <input type="checkbox" name="skills" /> SQL
+
+      <label>Address</label>
+      <textarea id="address" rows="3"></textarea>
+
+      <div class="buttons">
+        <input type="submit" value="Apply Now" />
+        <input type="reset" value="Reset" />
+      </div>
+    </form>
+
+    <script>
+      function validateForm() {
+        var name = document.getElementById("name").value.trim();
+        var email = document.getElementById("email").value.trim();
+        var mobile = document.getElementById("mobile").value.trim();
+        var dob = document.getElementById("dob").value;
+        var qualification = document.getElementById("qualification").value;
+        var position = document.getElementById("position").value;
+        var exp = document.getElementById("experience").value;
+        var address = document.getElementById("address").value.trim();
+
+        if (!/^[A-Za-z ]+$/.test(name)) {
+          alert("Enter a valid name");
+          return false;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          alert("Enter a valid email");
+          return false;
+        }
+
+        if (!/^[6-9][0-9]{9}$/.test(mobile)) {
+          alert("Enter a valid mobile number");
+          return false;
+        }
+
+        if (dob == "" || new Date(dob) > new Date()) {
+          alert("Enter a valid date of birth");
+          return false;
+        }
+
+        if (!document.querySelector('input[name="gender"]:checked')) {
+          alert("Select gender");
+          return false;
+        }
+
+        if (qualification == "" || position == "") {
+          alert("Select qualification and position");
+          return false;
+        }
+
+        if (exp == "" || exp < 0) {
+          alert("Enter valid experience");
+          return false;
+        }
+
+        if (!document.querySelector('input[name="skills"]:checked')) {
+          alert("Select at least one skill");
+          return false;
+        }
+
+        if (address == "") {
+          alert("Enter your address");
+          return false;
+        }
+
+        alert("Application submitted successfully!");
+        return false;
+      }
+    </script>
+  </body>
+</html>

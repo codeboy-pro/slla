@@ -1,0 +1,189 @@
+<!doctype html>
+<html>
+  <head>
+    <title>College Admission Registration Form</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        background: #ecfdf5;
+        color: #334155;
+      }
+      h2 {
+        text-align: center;
+        color: #047857;
+      }
+      form {
+        max-width: 380px;
+        margin: auto;
+        padding: 25px;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 18px #a7f3d0;
+      }
+      label {
+        display: block;
+        margin-top: 14px;
+        font-weight: bold;
+      }
+      input[type="text"],
+      input[type="date"],
+      input[type="number"],
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border: 1px solid #ccc;
+        border-radius: 7px;
+        box-sizing: border-box;
+      }
+      .buttons {
+        margin-top: 20px;
+        text-align: center;
+      }
+      input[type="submit"],
+      input[type="reset"] {
+        padding: 10px 22px;
+        background: #047857;
+        color: white;
+        border: none;
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      input[type="reset"] {
+        background: #64748b;
+      }
+      input[type="submit"]:hover {
+        background: #065f46;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2>College Admission Registration Form</h2>
+
+    <form onsubmit="return validateForm();" novalidate>
+      <label>Student Name</label>
+      <input type="text" id="studentName" />
+
+      <label>Father's Name</label>
+      <input type="text" id="fatherName" />
+
+      <label>Email</label>
+      <input type="text" id="email" />
+
+      <label>Mobile Number</label>
+      <input type="text" id="mobile" />
+
+      <label>Date of Birth</label>
+      <input type="date" id="dob" />
+
+      <label>Gender</label>
+      <input type="radio" name="gender" /> Male
+      <input type="radio" name="gender" /> Female
+      <input type="radio" name="gender" /> Other
+
+      <label>Course</label>
+      <select id="course">
+        <option value="">Select Course</option>
+        <option>B.Tech</option>
+        <option>BCA</option>
+        <option>BBA</option>
+        <option>B.Sc</option>
+      </select>
+
+      <label>Department</label>
+      <select id="department">
+        <option value="">Select Department</option>
+        <option>CSE</option>
+        <option>IT</option>
+        <option>ECE</option>
+        <option>EE</option>
+      </select>
+
+      <label>Class 12 Percentage</label>
+      <input type="number" id="marks" />
+
+      <label>Address</label>
+      <textarea id="address" rows="3"></textarea>
+
+      <br /><br />
+
+      <input type="checkbox" id="agree" />
+      I confirm that all details are correct.
+
+      <div class="buttons">
+        <input type="submit" value="Register" />
+        <input type="reset" value="Reset" />
+      </div>
+    </form>
+
+    <script>
+      function validateForm() {
+        var name = document.getElementById("studentName").value.trim();
+        var father = document.getElementById("fatherName").value.trim();
+        var email = document.getElementById("email").value.trim();
+        var mobile = document.getElementById("mobile").value.trim();
+        var dob = document.getElementById("dob").value;
+        var course = document.getElementById("course").value;
+        var dept = document.getElementById("department").value;
+        var marks = document.getElementById("marks").value;
+        var address = document.getElementById("address").value.trim();
+
+        if (!/^[A-Za-z ]+$/.test(name)) {
+          alert("Enter a valid student name");
+          return false;
+        }
+
+        if (!/^[A-Za-z ]+$/.test(father)) {
+          alert("Enter a valid father's name");
+          return false;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          alert("Enter a valid email");
+          return false;
+        }
+
+        if (!/^[6-9][0-9]{9}$/.test(mobile)) {
+          alert("Enter a valid mobile number");
+          return false;
+        }
+
+        if (dob == "" || new Date(dob) > new Date()) {
+          alert("Enter a valid date of birth");
+          return false;
+        }
+
+        if (!document.querySelector('input[name="gender"]:checked')) {
+          alert("Select gender");
+          return false;
+        }
+
+        if (course == "" || dept == "") {
+          alert("Select course and department");
+          return false;
+        }
+
+        if (marks == "" || marks < 0 || marks > 100) {
+          alert("Enter valid percentage");
+          return false;
+        }
+
+        if (address == "") {
+          alert("Enter your address");
+          return false;
+        }
+
+        if (!document.getElementById("agree").checked) {
+          alert("Accept the declaration");
+          return false;
+        }
+
+        alert("Admission registration successful!");
+        return false;
+      }
+    </script>
+  </body>
+</html>
